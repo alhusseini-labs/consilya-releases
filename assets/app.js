@@ -18,7 +18,7 @@
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
     document.querySelectorAll("[data-brand-logo]").forEach((img) => {
-      img.src = theme === "light" ? "assets/logo-light.svg" : "assets/logo-dark.svg";
+      img.src = theme === "light" ? "assets/logo-light.svg?v=1.8.0-r2" : "assets/logo-dark.svg?v=1.8.0-r2";
     });
     const toggleBtn = document.getElementById("theme-toggle");
     if (toggleBtn) {

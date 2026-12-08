@@ -10,8 +10,8 @@ window.CONSILY_CONFIG = {
   releaseDate: "December 8, 2026",
   minAndroid: "Android 7.0+ (API 24)",
   apkFileName: "Consilya-v1.8.0.apk",
-  apkSizeLabel: "3.15 MB",
-  sha256: "17ee9d3718b3402401f7842c43ffbd0135f9d98a0956e528bae765d21baa0562",
+  apkSizeLabel: "3.27 MB",
+  sha256: "d52228fd9208c2c5f292185c569df20709ddc894171eccb0b7e560d33537c27e",
 
   // Public GitHub Releases repo (your main Consilya source repo can remain private)
   githubRepo: "alhusseini-labs/consilya-releases",
