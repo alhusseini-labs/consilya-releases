@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consilya — Calm, Local-First Habit Tracker for Android</title>
+  <meta
+    name="description"
+    content="Build lasting habits without streak guilt or cloud surveillance. Consilya is a 100% offline-first Android habit tracker crafted with Solstice design, Recovery Over Perfection, and zero INTERNET permission."
+  />
+  <meta property="og:title" content="Consilya — Calm, Local-First Habit Tracker for Android" />
+  <meta
+    property="og:description"
+    content="Recovery over perfection. 4 tracking modes, honest 4-outcome tracking, Focus Timer, Home Widget, 3-tab Insights, and zero INTERNET permission."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b0e11" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-dark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand" aria-label="Consilya Home">
+        <img
+          src="assets/logo-dark.svg"
+          alt="Consilya logo"
+          class="brand-logo"
+          data-brand-logo
+        />
+        <span>Consilya</span>
+        <span class="brand-tag tnum" data-cfg-version>v1.8.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#philosophy">Philosophy</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#download">Download</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Toggle color theme"
+          title="Switch theme"
+        >
+          <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg data-icon-moon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a href="#download" class="btn btn--primary btn--sm">
+          <span>Download APK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="tnum" data-cfg-version>v1.8.0</span>
+            <span>·</span>
+            <span>Android 7.0+</span>
+            <span>·</span>
+            <span>Zero <code>INTERNET</code> permission</span>
+          </div>
+
+          <h1 class="hero-title">
+            Build lasting habits—<span class="accent-text">without streak guilt</span> or surveillance.
+          </h1>
+
+          <p class="hero-subtitle">
+            Consilya is a calm, 100% offline-first habit tracker designed around
+            <strong>Recovery Over Perfection</strong>. Track flexibly, adapt on hard days,
+            and keep every habit and reflection privately on your Android device.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#download" class="btn btn--primary" data-download-apk>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Consilya <span class="tnum" data-cfg-version>v1.8.0</span></span>
+            </a>
+            <a href="#download" class="btn btn--secondary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>Verify SHA-256 &amp; Install</span>
+            </a>
+          </div>
+
+          <div class="trust-strip">
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              No account required
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              No ads or trackers
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              JSON &amp; CSV export
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span class="tnum" data-cfg-size>3.15 MB</span> lightweight APK
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Solstice v2.4 Phone Preview -->
+        <div class="phone-stage">
+          <div class="phone-frame" aria-label="Interactive preview of Consilya Solstice v2.4 screens">
+            <div class="phone-status tnum">
+              <span>9:41</span>
+              <span class="phone-notch" aria-hidden="true"></span>
+              <span>Offline</span>
+            </div>
+
+            <div class="phone-body">
+              <!-- Screen 1: Today -->
+              <div class="phone-screen is-active" data-phone-screen="today">
+                <div class="mock-header">
+                  <div>
+                    <div class="mock-greeting">Good evening · Tue, Dec 8</div>
+                    <div class="mock-title">Today's Rhythm</div>
+                  </div>
+                  <span class="mock-pill tnum" id="demo-progress-pill">3 / 4</span>
+                </div>
+
+                <div class="mock-progress-track">
+                  <div class="mock-progress-fill" id="demo-progress-fill" style="width: 75%"></div>
+                </div>
+
+                <div class="mock-card mock-card--done">
+                  <div class="mock-card-left">
+                    <div class="mock-icon mock-icon--emerald" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <div>
+                      <div class="mock-habit-name">Morning Sunlight</div>
+                      <div class="mock-habit-meta">Daily · Full check-in</div>
+                    </div>
+                  </div>
+                  <span class="mock-badge mock-badge--done">Done ✓</span>
+                </div>
+
+                <div class="mock-card mock-card--partial">
+                  <div class="mock-card-left">
+                    <div class="mock-icon mock-icon--amber" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l6 3"></path></svg>
+                    </div>
+                    <div>
+                      <div class="mock-habit-name">Evening Workout</div>
+                      <div class="mock-habit-meta">Easy Mode · 10-min stretch</div>
+                    </div>
+                  </div>
+                  <span class="mock-badge mock-badge--partial">Backup</span>
+                </div>
+
+                <div class="mock-card mock-card--done">
+                  <div class="mock-card-left">
+                    <div class="mock-icon mock-icon--info" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path></svg>
+                    </div>
+                    <div>
+                      <div class="mock-habit-name">Limit Coffee</div>
+                      <div class="mock-habit-meta tnum">1 / 2 cups · Within limit</div>
+                    </div>
+                  </div>
+                  <span class="mock-badge mock-badge--done">Safe</span>
+                </div>
+
+                <button type="button" class="mock-card mock-card--interactive" id="demo-toggle-habit">
+                  <div class="mock-card-left">
+                    <div class="mock-icon mock-icon--iris" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                    </div>
+                    <div>
+                      <div class="mock-habit-name">Deep Reading</div>
+                      <div class="mock-habit-meta" data-demo-meta>Duration · 20 min focus goal</div>
+                    </div>
+                  </div>
+                  <span class="mock-badge mock-badge--action" data-demo-badge>Tap ✓</span>
+                </button>
+
+                <div class="mock-nudge">
+                  <strong>Calm guardrails active</strong>
+                  Tap "Deep Reading" above to try 1-tap Solstice feedback.
+                </div>
+              </div>
+
+              <!-- Screen 2: Insights -->
+              <div class="phone-screen" data-phone-screen="insights">
+                <div class="mock-header">
+                  <div>
+                    <div class="mock-greeting">Summary · Habits · Patterns</div>
+                    <div class="mock-title">30-Day Insights</div>
+                  </div>
+                  <span class="mock-pill tnum">+6%</span>
+                </div>
+
+                <div class="mock-kpi-row">
+                  <div class="mock-kpi">
+                    <div class="mock-kpi-val mock-kpi-val--emerald tnum">84%</div>
+                    <div class="mock-kpi-label">Full completion</div>
+                  </div>
+                  <div class="mock-kpi">
+                    <div class="mock-kpi-val mock-kpi-val--amber tnum">93%</div>
+                    <div class="mock-kpi-label">Showed up (incl. partial)</div>
+                  </div>
+                </div>
+
+                <div class="mock-rhythm-card">
+                  <div class="mock-rhythm-title">
+                    <span>12-Week Rhythm Map</span>
+                    <span style="color:var(--text-muted);font-weight:500;">Tap any day</span>
+                  </div>
+                  <div class="mock-rhythm-grid" aria-hidden="true">
+                    <span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--1"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--p"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span>
+                    <span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--p"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--p"></span><span class="r-dot r-dot--3"></span>
+                    <span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--p"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--1"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span>
+                    <span class="r-dot r-dot--1"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--p"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span>
+                  </div>
+                </div>
+
+                <div class="mock-card">
+                  <div>
+                    <div class="mock-habit-name">Best Habit Pair</div>
+                    <div class="mock-habit-meta">Morning Sunlight + Deep Reading · 91% together</div>
+                  </div>
+                </div>
+
+                <div class="mock-nudge">
+                  <strong>100% real data, zero fabricated metrics</strong>
+                  Every chart computes directly from your local HabitDay journal.
+                </div>
+              </div>
+
+              <!-- Screen 3: History -->
+              <div class="phone-screen" data-phone-screen="history">
+                <div class="mock-header">
+                  <div>
+                    <div class="mock-greeting">Habit Detail · History</div>
+                    <div class="mock-title">December 2026</div>
+                  </div>
+                  <span class="mock-pill">7d catch-up</span>
+                </div>
+
+                <div class="mock-cal-grid tnum">
+                  <span class="cal-head">M</span><span class="cal-head">T</span><span class="cal-head">W</span><span class="cal-head">T</span><span class="cal-head">F</span><span class="cal-head">S</span><span class="cal-head">S</span>
+                  <span class="cal-day cal-day--done">1</span>
+                  <span class="cal-day cal-day--done">2<span class="cal-note-dot"></span></span>
+                  <span class="cal-day cal-day--partial">3</span>
+                  <span class="cal-day cal-day--done">4</span>
+                  <span class="cal-day cal-day--skip">5</span>
+                  <span class="cal-day cal-day--done">6</span>
+                  <span class="cal-day cal-day--done cal-day--selected">7<span class="cal-note-dot"></span></span>
+                  <span class="cal-day cal-day--done">8</span>
+                  <span class="cal-day cal-day--miss">9</span>
+                  <span class="cal-day cal-day--done">10</span>
+                  <span class="cal-day cal-day--partial">11<span class="cal-note-dot"></span></span>
+                  <span class="cal-day cal-day--done">12</span>
+                  <span class="cal-day cal-day--done">13</span>
+                  <span class="cal-day cal-day--done">14</span>
+                </div>
+
+                <div class="mock-nudge">
+                  <strong>Day Reflection · Dec 7 (Completed)</strong>
+                  "20 minutes before bed instead of scrolling. Felt noticeably calmer."
+                </div>
+
+                <div class="mock-nudge">
+                  <strong>Immutable Journal</strong>
+                  Changing a habit's goal tomorrow never corrupts your past calendar records.
+                </div>
+              </div>
+
+              <!-- Screen 4: Growth -->
+              <div class="phone-screen" data-phone-screen="growth">
+                <div class="mock-header">
+                  <div>
+                    <div class="mock-greeting">Optional · 1-Tap Opt-Out</div>
+                    <div class="mock-title">Identity Growth</div>
+                  </div>
+                  <span class="mock-pill">Zero Decay</span>
+                </div>
+
+                <div class="mock-level-hero">
+                  <div class="orbital-ring" aria-hidden="true">
+                    <div class="orbital-ring-inner tnum">L4</div>
+                  </div>
+                  <div>
+                    <div class="mock-habit-name">Level 4 · Rhythm</div>
+                    <div class="mock-habit-meta tnum">420 lifetime XP · +10 Full · +4 Partial · +5 Comeback</div>
+                  </div>
+                </div>
+
+                <div class="mock-rhythm-card">
+                  <div class="mock-rhythm-title">
+                    <span>7-Day Calm Sprint</span>
+                    <span class="tnum" style="color:var(--primary);">5 / 7 days</span>
+                  </div>
+                  <div class="sprint-nodes tnum">
+                    <span class="sprint-node sprint-node--done">1</span>
+                    <span class="sprint-node sprint-node--done">2</span>
+                    <span class="sprint-node sprint-node--done">3</span>
+                    <span class="sprint-node sprint-node--done">4</span>
+                    <span class="sprint-node sprint-node--done">5</span>
+                    <span class="sprint-node">6</span>
+                    <span class="sprint-node">7</span>
+                  </div>
+                </div>
+
+                <div class="mock-nudge">
+                  <strong>Prefer pure minimalism?</strong>
+                  Hide Growth &amp; Challenges completely with a single switch in Settings.
+                </div>
+              </div>
+            </div>
+
+            <div class="phone-dock" role="tablist" aria-label="Preview Consilya screens">
+              <button type="button" class="phone-tab is-active" role="tab" aria-selected="true" data-phone-tab="today">
+                <span>Today</span>
+              </button>
+              <button type="button" class="phone-tab" role="tab" aria-selected="false" data-phone-tab="insights">
+                <span>Insights</span>
+              </button>
+              <button type="button" class="phone-tab" role="tab" aria-selected="false" data-phone-tab="history">
+                <span>History</span>
+              </button>
+              <button type="button" class="phone-tab" role="tab" aria-selected="false" data-phone-tab="growth">
+                <span>Growth</span>
+              </button>
+            </div>
+          </div>
+          <p class="phone-caption">Interactive Solstice v2.4 preview · Try switching tabs or toggling Dark / Light mode above</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Outcome Honest Philosophy -->
+    <section class="section section--compact" id="philosophy">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Recovery Over Perfection</div>
+          <h2 class="section-title">Honest 4-outcome tracking built for real life.</h2>
+          <p class="section-lead">
+            Most trackers force every day into an all-or-nothing binary. Consilya separates
+            showing up from perfection so one rough day never erases weeks of momentum.
+          </p>
+        </div>
+
+        <div class="outcomes-grid">
+          <article class="outcome-card">
+            <span class="outcome-pill outcome-pill--completed">Completed</span>
+            <h3>Full goal met</h3>
+            <p>Reserved honestly for reaching your full daily target, duration, or clean limit.</p>
+          </article>
+          <article class="outcome-card">
+            <span class="outcome-pill outcome-pill--partial">Partial / Easy Mode</span>
+            <h3>You still showed up</h3>
+            <p>Logs measurable partial progress or a 2-minute Backup Goal on low-energy days—never faked as 100%.</p>
+          </article>
+          <article class="outcome-card">
+            <span class="outcome-pill outcome-pill--skipped">Skipped</span>
+            <h3>Guilt-free rest</h3>
+            <p>Record why you skipped (traveling, sick, busy) so Insights spots real-life patterns without blame.</p>
+          </article>
+          <article class="outcome-card">
+            <span class="outcome-pill outcome-pill--missed">Missed</span>
+            <h3>Calm, never punitive</h3>
+            <p>Softly noted without alarming red banners, paired with a single calm comeback invitation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Bento -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Engineered for Craft</div>
+          <h2 class="section-title">Everything you need for calm daily consistency.</h2>
+          <p class="section-lead">
+            Designed in Obsidian Dark and Alabaster Light with native Kotlin, Jetpack Compose,
+            and Room local persistence—fast, quiet, and built to stay out of your way.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            </div>
+            <h3>4 Flexible Tracking Modes</h3>
+            <p>
+              <strong>Check-off</strong>, <strong>Count</strong> (orbital quick-log dial),
+              <strong>Duration</strong> (live countdown/overtime timer), and
+              <strong>Avoid / Limit</strong> for strict avoid goals or daily caps—with Daily,
+              Weekday, Weekly Quota, and optional End Date schedules.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon bento-icon--amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <h3>Live Focus Timer &amp; Home Widget</h3>
+            <p>
+              Start a Duration timer with a lock-screen chronometer notification and 1-tap
+              <strong>Finish &amp; Log</strong>. Pin the 4×3 Solstice Home Widget for 1-tap
+              check-ins—with per-habit privacy hiding and safe tap handling for Avoid/Limit habits.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon bento-icon--secondary" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+            </div>
+            <h3>Truthful 3-Tab Insights Hub</h3>
+            <p>
+              Explore <strong>Summary, Habits, and Patterns</strong> across 7D, 30D, 90D, and All Time.
+              Compare Full % vs. Showed-Up %, inspect your 12-week Combined Rhythm Map, discover your
+              Best Habit Pair, and share a text-only Recap.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon bento-icon--info" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+            </div>
+            <h3>Take a Break &amp; Quiet Hours</h3>
+            <p>
+              Pause active habits cleanly for 3, 7, 14 days, or until you return—with automatic
+              resume. Configure up to 5 reminders/day that automatically silence during Quiet Hours
+              or once you've already logged for the day.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h3>Biometric Lock &amp; Full Ownership</h3>
+            <p>
+              Protect your workspace with opt-in <strong>Biometric App Lock</strong>,
+              <strong>Secure Screen (FLAG_SECURE)</strong>, and lock-screen notification redaction.
+              Export modular <strong>JSON</strong> backups (Safe Merge or Replace) or
+              <strong>CSV</strong> anytime.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon bento-icon--secondary" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"></path></svg>
+            </div>
+            <h3>Zero-Decay Growth (Optional)</h3>
+            <p>
+              Celebrate showing up and comebacks with a 7-stage Identity Path, 9 Quiet Milestones,
+              and private Personal Focus Sprints—or hide the entire Growth system with 1 tap in
+              Settings for pure minimalism.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Verification Panel -->
+    <section class="section section--compact" id="privacy">
+      <div class="container">
+        <div class="privacy-panel">
+          <div>
+            <div class="section-kicker">Private by Architecture</div>
+            <h2 class="section-title">No internet permission. Literally cannot phone home.</h2>
+            <p class="section-lead" style="margin-bottom: 20px;">
+              Privacy shouldn't rely on a promise alone. Consilya's Android manifest omits
+              <code>android.permission.INTERNET</code> entirely—your habits, notes, and history stay
+              strictly in private on-device storage unless you explicitly export a file.
+            </p>
+            <a href="privacy.html" class="btn btn--secondary btn--sm">
+              Read Full Privacy Policy
+            </a>
+          </div>
+
+          <div class="perm-list" aria-label="Android permissions audit">
+            <div class="perm-row perm-row--blocked">
+              <span class="perm-code">android.permission.INTERNET</span>
+              <span class="perm-status perm-status--none">NOT REQUESTED</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-code">POST_NOTIFICATIONS</span>
+              <span class="perm-status perm-status--opt">Optional · Reminders</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-code">SCHEDULE_EXACT_ALARM</span>
+              <span class="perm-status perm-status--opt">Optional · Exact times</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-code">FOREGROUND_SERVICE_SPECIAL_USE</span>
+              <span class="perm-status perm-status--opt">Live Focus Timer only</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-code">RECEIVE_BOOT_COMPLETED</span>
+              <span class="perm-status perm-status--opt">Restores alarms on reboot</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Verification Section -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Direct Android Release</div>
+          <h2 class="section-title">Download Consilya for Android.</h2>
+          <p class="section-lead">
+            100% free and unlocked during public preview—no account, no paywall, and verifiable
+            with SHA-256.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <div class="release-card">
+            <div class="release-top">
+              <div>
+                <h3 style="margin:0;font-size:1.3rem;">Consilya <span class="tnum" data-cfg-version>v1.8.0</span></h3>
+                <div style="font-size:0.86rem;color:var(--text-muted);">
+                  Signed Release APK · <span class="tnum" data-cfg-build>Build 10</span> · <span data-cfg-date>December 8, 2026</span>
+                </div>
+              </div>
+              <span class="brand-tag">Direct APK</span>
+            </div>
+
+            <div class="release-meta tnum">
+              <div class="meta-box">
+                <div class="meta-label">File Size</div>
+                <div class="meta-value" data-cfg-size>3.15 MB</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-label">Minimum OS</div>
+                <div class="meta-value">Android 7.0+</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-label">Network Access</div>
+                <div class="meta-value" style="color:var(--primary);">None (Offline)</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="#download" class="btn btn--primary" data-download-apk>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Signed APK</span>
+              </a>
+              <a href="#download" class="btn btn--secondary" data-github-release target="_blank" rel="noopener noreferrer">
+                <span>View GitHub Release</span>
+              </a>
+            </div>
+
+            <div class="config-notice" id="config-notice">
+              <strong>Maintainer note:</strong> Set <code>githubRepo</code> in <code>site/config.js</code>
+              before publishing so the Download and Obtainium buttons point directly to your GitHub Release.
+            </div>
+
+            <div class="checksum-box">
+              <div class="checksum-head">
+                <span>SHA-256 Checksum (Verify Integrity)</span>
+                <button type="button" class="btn btn--ghost btn--sm" id="copy-sha-btn" style="min-height:30px;padding:0 10px;font-size:0.78rem;">
+                  Copy SHA-256
+                </button>
+              </div>
+              <code class="checksum-hash" data-cfg-sha256>17ee9d3718b3402401f7842c43ffbd0135f9d98a0956e528bae765d21baa0562</code>
+            </div>
+          </div>
+
+          <aside class="steps-card">
+            <div>
+              <h3 style="margin:0 0 6px;font-size:1.12rem;">Install in 30 seconds</h3>
+              <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">
+                Direct APK installs work on every Android phone without needing Google Play.
+              </p>
+            </div>
+
+            <ol class="install-steps">
+              <li>
+                <span class="step-num">1</span>
+                <span>Tap <strong>Download Signed APK</strong> above and open <code>Consilya-v1.8.0.apk</code> from your notifications or Files app.</span>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <span>If Android prompts, allow <strong>Install unknown apps</strong> for your browser once, then confirm <strong>Install</strong>.</span>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <span>Open Consilya, pick a Day-1 starter habit or create your own—zero login or sign-up needed.</span>
+              </li>
+            </ol>
+
+            <div class="obtainium-box">
+              <h4>Want automatic updates without Google Play?</h4>
+              <p>
+                Add our GitHub Releases URL in <strong>Obtainium</strong> to receive verified
+                update alerts automatically whenever a new Consilya build drops.
+              </p>
+              <button type="button" class="btn btn--secondary btn--sm" id="copy-obtainium-btn" style="width:100%;">
+                Copy Repo URL for Obtainium
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Early Preview Feedback Banner -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="community-banner">
+          <div>
+            <h3>Help shape Consilya before Google Play launch</h3>
+            <p>
+              All features are 100% unlocked during early direct-APK preview. Share what feels calm,
+              what's missing, or which features matter most to you—early testers help guide
+              <code>v1.9.0</code> and beyond.
+            </p>
+          </div>
+          <div class="community-actions">
+            <a href="#" class="btn btn--primary btn--sm" id="feedback-link" target="_blank" rel="noopener noreferrer">
+              Share Feedback
+            </a>
+            <a href="#" class="btn btn--secondary btn--sm" id="support-link" target="_blank" rel="noopener noreferrer">
+              Support Development
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="brand" style="font-size:0.98rem;">
+        <img src="assets/logo-dark.svg" alt="" class="brand-logo" style="width:26px;height:26px;border-radius:7px;" data-brand-logo />
+        <span>Consilya</span>
+        <span style="color:var(--text-dim);font-weight:500;">· Calm, local-first habits</span>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="#download" data-github-release target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
