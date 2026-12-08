@@ -1,90 +1,36 @@
 <svg viewBox="0 0 512 512" width="512" height="512" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Teal-to-green gradient for inner arc -->
-    <linearGradient id="arcGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%"   stop-color="#22d3ee"/>
-      <stop offset="100%" stop-color="#22c55e"/>
+    <!-- Solstice Obsidian Sanctuary background depth -->
+    <radialGradient id="solsticeBgDark" cx="28%" cy="22%" r="82%">
+      <stop offset="0%" stop-color="#151b22"/>
+      <stop offset="100%" stop-color="#0b0e11"/>
+    </radialGradient>
+
+    <!-- Botanical Emerald primary momentum arc -->
+    <linearGradient id="rhythmMomentumDark" x1="12%" y1="12%" x2="82%" y2="88%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
     </linearGradient>
-
-    <!-- Radial glow for center dot -->
-    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%"   stop-color="#a5f3fc" stop-opacity="1"/>
-      <stop offset="45%"  stop-color="#22d3ee" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Soft glow bloom behind center dot -->
-    <radialGradient id="centerBloom" cx="50%" cy="50%" r="50%">
-      <stop offset="0%"   stop-color="#22d3ee" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Glow for cyan endpoint -->
-    <radialGradient id="cyanBloom" cx="50%" cy="50%" r="50%">
-      <stop offset="0%"   stop-color="#22d3ee" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Glow for green endpoint -->
-    <radialGradient id="greenBloom" cx="50%" cy="50%" r="50%">
-      <stop offset="0%"   stop-color="#22c55e" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
-    </radialGradient>
   </defs>
 
-  <!-- Background -->
-  <rect width="512" height="512" rx="100" fill="#0d1b2a"/>
+  <!-- Rounded app badge canvas -->
+  <rect width="512" height="512" rx="112" fill="url(#solsticeBgDark)"/>
 
-  <!-- ─── Outer gray C arc ─────────────────────────────────────
-       Center 256,256 · r=198 · from (435,172) CCW large arc to (447,307)
-       Opening sits on the right side; cyan endpoint marks the start  -->
-  <path d="M 435 172 A 198 198 0 1 0 447 307"
+  <!-- Primary momentum arc (190 deg CCW from -38 deg to +132 deg, r=152) -->
+  <path d="M 375.78 162.42 A 152 152 0 1 0 154.29 368.96"
         fill="none"
-        stroke="#b7dbf4"
-        stroke-width="16"
+        stroke="url(#rhythmMomentumDark)"
+        stroke-width="48"
         stroke-linecap="round"/>
 
-  <!-- ─── Inner teal-to-green C arc ────────────────────────────
-       Center 256,256 · r=141 · from (384,196) CCW large arc to (384,316)
-       Classic C shape; green endpoint marks the close          -->
-  <path d="M 384 196 A 141 141 0 1 0 384 316"
+  <!-- Recovery / comeback arc (58 deg CCW from +96 deg to +38 deg, r=152) -->
+  <path d="M 240.11 407.17 A 152 152 0 0 0 375.78 349.58"
         fill="none"
-        stroke="url(#arcGrad)"
-        stroke-width="16"
+        stroke="#fb923c"
+        stroke-width="48"
         stroke-linecap="round"/>
 
-  <!-- ─── Center dot ────────────────────────────────────────────
-       Layered circles: outer bloom → body → bright core glint  -->
-  <!-- Bloom halo -->
-  <circle cx="256" cy="256" r="52" fill="url(#centerBloom)"/>
-  <!-- Soft glow ring -->
-  <circle cx="256" cy="256" r="28" fill="#22d3ee" opacity="0.18"/>
-  <!-- Mid layer -->
-  <circle cx="256" cy="256" r="20" fill="#22d3ee" opacity="0.45"/>
-  <!-- Main dot -->
-  <circle cx="256" cy="256" r="13" fill="#22d3ee"/>
-  <!-- Bright glint -->
-  <circle cx="256" cy="256" r="5.5" fill="#e0ffff" opacity="0.95"/>
-
-  <!-- ─── Cyan endpoint · top-right of outer arc ────────────────
-       Dark backing ring → colored dot → glint                  -->
-  <!-- Bloom -->
-  <circle cx="435" cy="172" r="27" fill="url(#cyanBloom)"/>
-  <!-- Dark backing (punches out from arc stroke) -->
-  <circle cx="435" cy="172" r="16" fill="#0d1b2a"/>
-  <!-- Colored dot -->
-  <circle cx="435" cy="172" r="13"  fill="#22d3ee"/>
-  <!-- Glint -->
-  <circle cx="435" cy="172" r="5.5" fill="#e8ffff" opacity="0.95"/>
-
-  <!-- ─── Green endpoint · bottom of inner arc ─────────────────
-       Dark backing ring → colored dot → glint                  -->
-  <!-- Bloom -->
-  <circle cx="384" cy="316" r="26" fill="url(#greenBloom)"/>
-  <!-- Dark backing -->
-  <circle cx="384" cy="316" r="16" fill="#0d1b2a"/>
-  <!-- Colored dot -->
-  <circle cx="384" cy="316" r="13"  fill="#22c55e"/>
-  <!-- Glint -->
-  <circle cx="384" cy="316" r="5.5" fill="#e8fff0" opacity="0.95"/>
+  <!-- Private local-first core -->
+  <circle cx="256" cy="256" r="31" fill="#f1f5f2"/>
 </svg>

@@ -131,85 +131,215 @@
           </div>
         </div>
 
-        <!-- Interactive Solstice v2.4 Phone Preview -->
+        <!-- Interactive Solstice v2.4 Phone Preview (Faithful to HomeScreen.kt) -->
         <div class="phone-stage">
           <div class="phone-frame" aria-label="Interactive preview of Consilya Solstice v2.4 screens">
             <div class="phone-status tnum">
-              <span>9:41</span>
+              <span class="phone-status-left">
+                <span>9:41</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M18.07 7.26A7.7 7.7 0 1 0 6.85 17.72" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+                  <path d="M11.20 19.66A7.7 7.7 0 0 0 18.07 16.74" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+                  <circle cx="12" cy="12" r="1.9" fill="currentColor"/>
+                </svg>
+              </span>
               <span class="phone-notch" aria-hidden="true"></span>
               <span>Offline</span>
             </div>
 
             <div class="phone-body">
-              <!-- Screen 1: Today -->
+              <!-- Screen 1: Real Consilya Home Screen (HomeScreen.kt) -->
               <div class="phone-screen is-active" data-phone-screen="today">
-                <div class="mock-header">
-                  <div>
-                    <div class="mock-greeting">Good evening · Tue, Dec 8</div>
-                    <div class="mock-title">Today's Rhythm</div>
+                <!-- Real Top App Bar (Greeting + Date + Checklist + Profile Avatar) -->
+                <div class="app-topbar">
+                  <div class="app-topbar-title">
+                    <div class="app-greeting">Good evening</div>
+                    <div class="app-date">Tuesday, Dec 8</div>
                   </div>
-                  <span class="mock-pill tnum" id="demo-progress-pill">3 / 4</span>
+                  <div class="app-topbar-actions">
+                    <span class="app-icon-btn" title="Manage habits" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 6h9"/><path d="M11 12h9"/><path d="M11 18h9"/>
+                        <path d="M3 6l1.5 1.5L7 5"/><path d="M3 12l1.5 1.5L7 11"/><path d="M3 18l1.5 1.5L7 17"/>
+                      </svg>
+                    </span>
+                    <button type="button" class="app-avatar-btn" data-phone-tab-trigger="growth" aria-label="Open Profile preview">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.8 5-5.5 8-5.5s6.5 1.7 8 5.5"/>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
 
-                <div class="mock-progress-track">
-                  <div class="mock-progress-fill" id="demo-progress-fill" style="width: 75%"></div>
+                <!-- Real HomeBiophilicHeader Progress Card -->
+                <div class="app-progress-card">
+                  <div class="app-progress-row">
+                    <span class="app-progress-label">Today's progress</span>
+                    <span class="app-progress-pill tnum" id="demo-progress-pill">2 of 4 completed</span>
+                  </div>
+                  <div class="app-progress-track">
+                    <div class="app-progress-fill" id="demo-progress-fill" style="width: 50%"></div>
+                  </div>
                 </div>
 
-                <div class="mock-card mock-card--done">
-                  <div class="mock-card-left">
-                    <div class="mock-icon mock-icon--emerald" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    </div>
-                    <div>
-                      <div class="mock-habit-name">Morning Sunlight</div>
-                      <div class="mock-habit-meta">Daily · Full check-in</div>
-                    </div>
-                  </div>
-                  <span class="mock-badge mock-badge--done">Done ✓</span>
+                <!-- Real 7-Day Catch-Up HomeDateStrip -->
+                <div class="app-date-strip tnum" role="tablist" aria-label="7-day catch-up strip">
+                  <div class="date-pill"><span class="dp-day">Wed</span><span class="dp-num">2</span><span class="dp-dot"></span></div>
+                  <div class="date-pill"><span class="dp-day">Thu</span><span class="dp-num">3</span><span class="dp-dot"></span></div>
+                  <div class="date-pill"><span class="dp-day">Fri</span><span class="dp-num">4</span><span class="dp-dot"></span></div>
+                  <div class="date-pill"><span class="dp-day">Sat</span><span class="dp-num">5</span><span class="dp-dot"></span></div>
+                  <div class="date-pill"><span class="dp-day">Sun</span><span class="dp-num">6</span><span class="dp-dot"></span></div>
+                  <div class="date-pill"><span class="dp-day">Mon</span><span class="dp-num">7</span><span class="dp-dot"></span></div>
+                  <div class="date-pill is-selected"><span class="dp-day">Tue</span><span class="dp-num">8</span><span class="dp-dot"></span></div>
                 </div>
 
-                <div class="mock-card mock-card--partial">
-                  <div class="mock-card-left">
-                    <div class="mock-icon mock-icon--amber" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l6 3"></path></svg>
-                    </div>
-                    <div>
-                      <div class="mock-habit-name">Evening Workout</div>
-                      <div class="mock-habit-meta">Easy Mode · 10-min stretch</div>
-                    </div>
+                <!-- Real Filter Chips (All / Open / Done) + Reorder Button -->
+                <div class="app-filter-row tnum">
+                  <div class="app-filter-chips">
+                    <button type="button" class="filter-chip is-selected" data-demo-filter="all">All (<span data-count-all>4</span>)</button>
+                    <button type="button" class="filter-chip" data-demo-filter="open">Open (<span data-count-open>3</span>)</button>
+                    <button type="button" class="filter-chip" data-demo-filter="done">Done (<span data-count-done>2</span>)</button>
                   </div>
-                  <span class="mock-badge mock-badge--partial">Backup</span>
+                  <span class="app-reorder-btn" title="Reorder habits" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>
+                    </svg>
+                  </span>
                 </div>
 
-                <div class="mock-card mock-card--done">
-                  <div class="mock-card-left">
-                    <div class="mock-icon mock-icon--info" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path></svg>
-                    </div>
-                    <div>
-                      <div class="mock-habit-name">Limit Coffee</div>
-                      <div class="mock-habit-meta tnum">1 / 2 cups · Within limit</div>
+                <!-- Active Habits Feed (Real HabitCard.kt geometry) -->
+                <div class="app-habit-feed">
+                  <!-- Card 1: Binary Habit (1-Tap CheckCircle + Undo) -->
+                  <div class="sol-habit-card" id="demo-binary-card" data-habit-group="open">
+                    <div class="sol-habit-top">
+                      <div class="sol-habit-left">
+                        <div class="sol-icon-tile sol-icon-tile--emerald" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                          </svg>
+                        </div>
+                        <div class="sol-habit-text">
+                          <div class="sol-habit-title-row">
+                            <span class="sol-habit-name">Read 15 Minutes</span>
+                            <span class="sol-streak-badge tnum">
+                              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.5-2.5 5.4-2.5 8.5 0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5c0-.9-.4-1.7-.9-2.4C16.2 9.4 18 12 18 15a6 6 0 1 1-12 0c0-4.4 3.4-7.8 6-13Z"/></svg>
+                              12
+                            </span>
+                          </div>
+                          <div class="sol-habit-sub" id="demo-binary-sub">Incomplete · Daily · Learning</div>
+                        </div>
+                      </div>
+                      <div class="sol-habit-actions">
+                        <button type="button" class="sol-undo-btn" id="demo-binary-undo" aria-label="Undo Read 15 Minutes" style="display:none">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                        </button>
+                        <button type="button" class="sol-check-btn" id="demo-binary-toggle" aria-label="Mark Read 15 Minutes complete">
+                          <span class="sol-check-circle"></span>
+                        </button>
+                      </div>
                     </div>
                   </div>
-                  <span class="mock-badge mock-badge--done">Safe</span>
-                </div>
 
-                <button type="button" class="mock-card mock-card--interactive" id="demo-toggle-habit">
-                  <div class="mock-card-left">
-                    <div class="mock-icon mock-icon--iris" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                  <!-- Card 2: Duration Habit (Play Button + MeasurableHabitFooter) -->
+                  <div class="sol-habit-card" data-habit-group="open">
+                    <div class="sol-habit-top">
+                      <div class="sol-habit-left">
+                        <div class="sol-icon-tile sol-icon-tile--iris" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>
+                          </svg>
+                        </div>
+                        <div class="sol-habit-text">
+                          <div class="sol-habit-title-row">
+                            <span class="sol-habit-name">Evening Walk</span>
+                            <span class="sol-streak-badge tnum">
+                              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.5-2.5 5.4-2.5 8.5 0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5c0-.9-.4-1.7-.9-2.4C16.2 9.4 18 12 18 15a6 6 0 1 1-12 0c0-4.4 3.4-7.8 6-13Z"/></svg>
+                              6
+                            </span>
+                          </div>
+                          <div class="sol-habit-sub">Daily · Fitness</div>
+                        </div>
+                      </div>
+                      <span class="sol-play-btn" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7Z"/></svg>
+                      </span>
                     </div>
-                    <div>
-                      <div class="mock-habit-name">Deep Reading</div>
-                      <div class="mock-habit-meta" data-demo-meta>Duration · 20 min focus goal</div>
+                    <div class="sol-footer">
+                      <div class="sol-footer-track"><div class="sol-footer-fill sol-footer-fill--iris" style="width:60%"></div></div>
+                      <div class="sol-footer-row tnum">
+                        <span class="sol-footer-stat"><strong>12 / 20 min</strong> <span>60%</span></span>
+                        <span class="sol-timer-chip">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+                          Timer
+                        </span>
+                      </div>
                     </div>
                   </div>
-                  <span class="mock-badge mock-badge--action" data-demo-badge>Tap ✓</span>
-                </button>
 
-                <div class="mock-nudge">
-                  <strong>Calm guardrails active</strong>
-                  Tap "Deep Reading" above to try 1-tap Solstice feedback.
+                  <!-- Card 3: Avoid/Limit Habit (ConsilyaProgressRing + Stepper Footer) -->
+                  <div class="sol-habit-card sol-habit-card--done-info" id="demo-limit-card" data-habit-group="open">
+                    <div class="sol-habit-top">
+                      <div class="sol-habit-left">
+                        <div class="sol-icon-tile sol-icon-tile--info" aria-hidden="true">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                          </svg>
+                        </div>
+                        <div class="sol-habit-text">
+                          <div class="sol-habit-title-row">
+                            <span class="sol-habit-name">Limit Coffee</span>
+                          </div>
+                          <div class="sol-habit-sub">Daily · Health</div>
+                        </div>
+                      </div>
+                      <div class="sol-mini-ring tnum" id="demo-limit-ring" style="--ring-pct: 50%; --ring-color: var(--info);">
+                        <span id="demo-limit-ring-val">1</span>
+                      </div>
+                    </div>
+                    <div class="sol-footer">
+                      <div class="sol-footer-track"><div class="sol-footer-fill sol-footer-fill--info" id="demo-limit-fill" style="width:50%"></div></div>
+                      <div class="sol-footer-row tnum">
+                        <span class="sol-footer-stat sol-footer-stat--info" id="demo-limit-stat"><strong>1 / 2 cups · Within limit</strong></span>
+                        <div class="sol-steppers">
+                          <button type="button" class="sol-step-btn" id="demo-limit-dec" aria-label="Decrease Limit Coffee">−</button>
+                          <button type="button" class="sol-step-btn sol-step-btn--accent" id="demo-limit-inc" aria-label="Increase Limit Coffee">+</button>
+                          <span class="sol-log-chip" aria-hidden="true">Log</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Collapsible Completed Today Drawer (HomeScreen.kt lines 1090-1155) -->
+                  <button type="button" class="sol-completed-drawer" id="demo-completed-toggle" aria-expanded="false">
+                    <svg class="sol-drawer-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                    <span class="tnum">Completed today · <span id="demo-completed-drawer-count">2</span></span>
+                  </button>
+
+                  <div class="sol-completed-list" id="demo-completed-list" hidden>
+                    <div class="sol-habit-card sol-habit-card--done" data-habit-group="done">
+                      <div class="sol-habit-top">
+                        <div class="sol-habit-left">
+                          <div class="sol-icon-tile sol-icon-tile--emerald" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/>
+                            </svg>
+                          </div>
+                          <div class="sol-habit-text">
+                            <div class="sol-habit-title-row">
+                              <span class="sol-habit-name">Morning Sunlight</span>
+                              <span class="sol-streak-badge tnum">9</span>
+                            </div>
+                            <div class="sol-habit-sub">Completed · Daily · Health</div>
+                          </div>
+                        </div>
+                        <span class="sol-check-done-icon" aria-hidden="true">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-1.2 14.4-3.7-3.7 1.4-1.4 2.3 2.3 5-5 1.4 1.4Z"/></svg>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -250,7 +380,7 @@
                 <div class="mock-card">
                   <div>
                     <div class="mock-habit-name">Best Habit Pair</div>
-                    <div class="mock-habit-meta">Morning Sunlight + Deep Reading · 91% together</div>
+                    <div class="mock-habit-meta">Morning Sunlight + Read 15 Minutes · 91% together</div>
                   </div>
                 </div>
 
@@ -290,7 +420,7 @@
 
                 <div class="mock-nudge">
                   <strong>Day Reflection · Dec 7 (Completed)</strong>
-                  "20 minutes before bed instead of scrolling. Felt noticeably calmer."
+                  "15 minutes before bed instead of scrolling. Felt noticeably calmer."
                 </div>
 
                 <div class="mock-nudge">
@@ -299,11 +429,11 @@
                 </div>
               </div>
 
-              <!-- Screen 4: Growth -->
+              <!-- Screen 4: Profile & Growth -->
               <div class="phone-screen" data-phone-screen="growth">
                 <div class="mock-header">
                   <div>
-                    <div class="mock-greeting">Optional · 1-Tap Opt-Out</div>
+                    <div class="mock-greeting">Profile · Optional Growth</div>
                     <div class="mock-title">Identity Growth</div>
                   </div>
                   <span class="mock-pill">Zero Decay</span>
@@ -342,22 +472,36 @@
               </div>
             </div>
 
-            <div class="phone-dock" role="tablist" aria-label="Preview Consilya screens">
-              <button type="button" class="phone-tab is-active" role="tab" aria-selected="true" data-phone-tab="today">
-                <span>Today</span>
-              </button>
-              <button type="button" class="phone-tab" role="tab" aria-selected="false" data-phone-tab="insights">
-                <span>Insights</span>
-              </button>
-              <button type="button" class="phone-tab" role="tab" aria-selected="false" data-phone-tab="history">
-                <span>History</span>
-              </button>
-              <button type="button" class="phone-tab" role="tab" aria-selected="false" data-phone-tab="growth">
-                <span>Growth</span>
+            <!-- Real Solstice Split Floating Capsule Dock + Detached + FAB (ConsilyaBottomNav.kt) -->
+            <div class="sol-split-dock" role="tablist" aria-label="Consilya floating navigation dock">
+              <div class="sol-dock-pill">
+                <button type="button" class="sol-dock-item is-active" role="tab" aria-selected="true" data-phone-tab="today">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8Z"/></svg>
+                  <span class="sol-dock-label">Today</span>
+                </button>
+                <button type="button" class="sol-dock-item" role="tab" aria-selected="false" data-phone-tab="insights">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v11H4Zm6-5h4v16h-4Zm6 8h4v8h-4Z"/></svg>
+                  <span class="sol-dock-label">Insights</span>
+                </button>
+                <button type="button" class="sol-dock-item" role="tab" aria-selected="false" data-phone-tab="growth">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"/></svg>
+                  <span class="sol-dock-label">Profile</span>
+                </button>
+              </div>
+              <button type="button" class="sol-dock-fab" id="demo-fab-btn" title="New Habit" aria-label="Create new habit preview">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
               </button>
             </div>
           </div>
-          <p class="phone-caption">Interactive Solstice v2.4 preview · Try switching tabs or toggling Dark / Light mode above</p>
+
+          <!-- External quick screen pills (includes Habit History drill-in) -->
+          <div class="phone-switcher" role="tablist" aria-label="Preview Consilya screens">
+            <button type="button" class="switcher-pill is-active" data-phone-tab="today">Today</button>
+            <button type="button" class="switcher-pill" data-phone-tab="insights">Insights</button>
+            <button type="button" class="switcher-pill" data-phone-tab="history">Habit History</button>
+            <button type="button" class="switcher-pill" data-phone-tab="growth">Profile</button>
+          </div>
+          <p class="phone-caption">Interactive Solstice v2.4 Home preview · Check off habits, step Limit Coffee, or toggle Dark / Light</p>
         </div>
       </div>
     </section>

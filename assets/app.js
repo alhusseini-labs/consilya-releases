@@ -177,43 +177,163 @@
     });
   }
 
-  /* 4. Interactive Hero Phone Mockup Tabs */
+  /* 4. Interactive Hero Phone Mockup Tabs (Split Floating Dock + Switcher Pills) */
   const phoneTabs = document.querySelectorAll("[data-phone-tab]");
   const phoneScreens = document.querySelectorAll("[data-phone-screen]");
+  function activatePhoneScreen(target) {
+    phoneTabs.forEach((t) => {
+      const active = t.getAttribute("data-phone-tab") === target;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    phoneScreens.forEach((screen) => {
+      screen.classList.toggle("is-active", screen.getAttribute("data-phone-screen") === target);
+    });
+  }
   phoneTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      const target = tab.getAttribute("data-phone-tab");
-      phoneTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      phoneScreens.forEach((screen) => {
-        screen.classList.toggle("is-active", screen.getAttribute("data-phone-screen") === target);
-      });
+      activatePhoneScreen(tab.getAttribute("data-phone-tab"));
     });
   });
+  document.querySelectorAll("[data-phone-tab-trigger]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activatePhoneScreen(btn.getAttribute("data-phone-tab-trigger"));
+    });
+  });
+  const demoFab = document.getElementById("demo-fab-btn");
+  if (demoFab) {
+    demoFab.addEventListener("click", () => {
+      showToast("In Consilya, + creates Binary, Count, Timer, or Limit habits in under 6 seconds.");
+    });
+  }
 
-  /* 5. Interactive Habit Check-in Inside Hero Phone Preview */
-  const toggleHabitCard = document.getElementById("demo-toggle-habit");
+  /* 5. Interactive Faithful HomeScreen Controls (Binary Toggle, Limit Stepper, Filter Chips, Completed Drawer) */
+  const binaryCard = document.getElementById("demo-binary-card");
+  const binaryToggle = document.getElementById("demo-binary-toggle");
+  const binaryUndo = document.getElementById("demo-binary-undo");
+  const binarySub = document.getElementById("demo-binary-sub");
+  const limitCard = document.getElementById("demo-limit-card");
+  const limitRing = document.getElementById("demo-limit-ring");
+  const limitRingVal = document.getElementById("demo-limit-ring-val");
+  const limitFill = document.getElementById("demo-limit-fill");
+  const limitStat = document.getElementById("demo-limit-stat");
+  const limitDec = document.getElementById("demo-limit-dec");
+  const limitInc = document.getElementById("demo-limit-inc");
+  const completedToggle = document.getElementById("demo-completed-toggle");
+  const completedList = document.getElementById("demo-completed-list");
+  const completedDrawerCount = document.getElementById("demo-completed-drawer-count");
   const demoProgressFill = document.getElementById("demo-progress-fill");
   const demoProgressPill = document.getElementById("demo-progress-pill");
-  if (toggleHabitCard && demoProgressFill && demoProgressPill) {
-    let completed = false;
-    toggleHabitCard.addEventListener("click", () => {
-      completed = !completed;
-      toggleHabitCard.classList.toggle("mock-card--done", completed);
-      const badge = toggleHabitCard.querySelector("[data-demo-badge]");
-      const meta = toggleHabitCard.querySelector("[data-demo-meta]");
-      if (badge) {
-        badge.textContent = completed ? "Done ✓" : "Tap ✓";
-        badge.className = completed ? "mock-badge mock-badge--done" : "mock-badge mock-badge--action";
+  const filterButtons = document.querySelectorAll("[data-demo-filter]");
+
+  if (binaryCard && binaryToggle && demoProgressFill && demoProgressPill) {
+    let readDone = false;
+    let coffeeCount = 1;
+    const coffeeMax = 2;
+    let activeFilter = "all";
+    let completedExpanded = false;
+
+    function syncHomePreview() {
+      const limitClean = coffeeCount <= coffeeMax;
+      const doneTotal = 1 + (limitClean ? 1 : 0) + (readDone ? 1 : 0);
+      const openCount = (readDone ? 0 : 1) + 1 + 1; // Read (if open) + Evening Walk + Limit Coffee (always stays in open feed)
+      const pct = Math.round((doneTotal / 4) * 100);
+
+      demoProgressFill.style.width = `${pct}%`;
+      demoProgressPill.textContent = `${doneTotal} of 4 completed`;
+      document.querySelectorAll("[data-count-open]").forEach((el) => (el.textContent = String(openCount)));
+      document.querySelectorAll("[data-count-done]").forEach((el) => (el.textContent = String(doneTotal)));
+      if (completedDrawerCount) completedDrawerCount.textContent = String(1 + (readDone ? 1 : 0));
+
+      // Binary habit visual state
+      binaryCard.classList.toggle("sol-habit-card--done", readDone);
+      const circle = binaryToggle.querySelector(".sol-check-circle");
+      if (circle) {
+        circle.innerHTML = readDone
+          ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+          : "";
       }
-      if (meta) {
-        meta.textContent = completed ? "20 / 20 min · Logged today" : "Duration · 20 min focus goal";
+      if (binaryUndo) binaryUndo.style.display = readDone ? "grid" : "none";
+      if (binarySub) binarySub.textContent = readDone ? "Completed · Daily · Learning" : "Incomplete · Daily · Learning";
+
+      // Limit Coffee visual state
+      if (limitCard && limitRing && limitRingVal && limitFill && limitStat) {
+        const over = coffeeCount > coffeeMax;
+        const ringPct = Math.min(100, Math.round((coffeeCount / coffeeMax) * 100));
+        limitCard.classList.toggle("sol-habit-card--done-info", !over);
+        limitCard.classList.toggle("sol-habit-card--over", over);
+        limitRingVal.textContent = String(coffeeCount);
+        limitRing.style.setProperty("--ring-pct", `${ringPct}%`);
+        limitRing.style.setProperty("--ring-color", over ? "var(--coral)" : "var(--info)");
+        limitFill.style.width = `${ringPct}%`;
+        limitFill.classList.toggle("sol-footer-fill--info", !over);
+        limitFill.classList.toggle("sol-footer-fill--over", over);
+        limitStat.classList.toggle("sol-footer-stat--info", !over);
+        limitStat.classList.toggle("sol-footer-stat--over", over);
+        limitStat.innerHTML = `<strong>${coffeeCount} / ${coffeeMax} cups · ${over ? "Over limit" : "Within limit"}</strong>`;
       }
-      demoProgressFill.style.width = completed ? "100%" : "75%";
-      demoProgressPill.textContent = completed ? "4 / 4" : "3 / 4";
+
+      // Filter chips visibility
+      filterButtons.forEach((btn) => {
+        btn.classList.toggle("is-selected", btn.getAttribute("data-demo-filter") === activeFilter);
+      });
+      document.querySelectorAll('[data-habit-group="open"]').forEach((card) => {
+        const isBinaryDone = card === binaryCard && readDone;
+        const isLimit = card === limitCard;
+        if (activeFilter === "done") {
+          card.style.display = isBinaryDone || (isLimit && limitClean) ? "flex" : "none";
+        } else if (activeFilter === "open") {
+          card.style.display = isBinaryDone ? "none" : "flex";
+        } else {
+          card.style.display = "flex";
+        }
+      });
+      if (completedToggle && completedList) {
+        completedToggle.style.display = activeFilter === "all" ? "flex" : "none";
+        completedToggle.setAttribute("aria-expanded", completedExpanded ? "true" : "false");
+        completedList.hidden = activeFilter === "done" ? false : activeFilter === "open" ? true : !completedExpanded;
+      }
+    }
+
+    binaryToggle.addEventListener("click", () => {
+      readDone = !readDone;
+      syncHomePreview();
     });
+    if (binaryUndo) {
+      binaryUndo.addEventListener("click", () => {
+        readDone = false;
+        syncHomePreview();
+      });
+    }
+    if (limitDec) {
+      limitDec.addEventListener("click", () => {
+        if (coffeeCount > 0) {
+          coffeeCount -= 1;
+          syncHomePreview();
+        }
+      });
+    }
+    if (limitInc) {
+      limitInc.addEventListener("click", () => {
+        if (coffeeCount < 5) {
+          coffeeCount += 1;
+          syncHomePreview();
+        }
+      });
+    }
+    if (completedToggle) {
+      completedToggle.addEventListener("click", () => {
+        completedExpanded = !completedExpanded;
+        syncHomePreview();
+      });
+    }
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.getAttribute("data-demo-filter") || "all";
+        syncHomePreview();
+      });
+    });
+
+    syncHomePreview();
   }
 })();
