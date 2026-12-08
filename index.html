@@ -343,50 +343,146 @@
                 </div>
               </div>
 
-              <!-- Screen 2: Insights -->
+              <!-- Screen 2: Real Consilya Insights Hub (AnalyticsScreen.kt) -->
               <div class="phone-screen" data-phone-screen="insights">
-                <div class="mock-header">
-                  <div>
-                    <div class="mock-greeting">Summary · Habits · Patterns</div>
-                    <div class="mock-title">30-Day Insights</div>
-                  </div>
-                  <span class="mock-pill tnum">+6%</span>
-                </div>
-
-                <div class="mock-kpi-row">
-                  <div class="mock-kpi">
-                    <div class="mock-kpi-val mock-kpi-val--emerald tnum">84%</div>
-                    <div class="mock-kpi-label">Full completion</div>
-                  </div>
-                  <div class="mock-kpi">
-                    <div class="mock-kpi-val mock-kpi-val--amber tnum">93%</div>
-                    <div class="mock-kpi-label">Showed up (incl. partial)</div>
+                <div class="app-topbar app-topbar--compact">
+                  <div class="app-greeting">Insights</div>
+                  <div class="app-topbar-actions">
+                    <span class="ins-action-pill ins-action-pill--primary" aria-hidden="true">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8Z"/></svg>
+                      Recap
+                    </span>
+                    <span class="ins-action-pill" aria-hidden="true">+ Arch.</span>
                   </div>
                 </div>
 
-                <div class="mock-rhythm-card">
-                  <div class="mock-rhythm-title">
-                    <span>12-Week Rhythm Map</span>
-                    <span style="color:var(--text-muted);font-weight:500;">Tap any day</span>
+                <!-- 3-Tab Segmented Capsule (Summary · Habits · Patterns) -->
+                <div class="ins-tab-capsule" role="tablist" aria-label="Insights sections">
+                  <button type="button" class="ins-tab is-selected" data-ins-tab="summary">Summary</button>
+                  <button type="button" class="ins-tab" data-ins-tab="habits">Habits</button>
+                  <button type="button" class="ins-tab" data-ins-tab="patterns">Patterns</button>
+                </div>
+
+                <!-- Time Range Pill Strip (7D · 30D · 90D · All) -->
+                <div class="ins-range-strip tnum" role="tablist" aria-label="Insights time range">
+                  <button type="button" class="ins-range-pill" data-ins-range="7d">7D</button>
+                  <button type="button" class="ins-range-pill is-selected" data-ins-range="30d">30D</button>
+                  <button type="button" class="ins-range-pill" data-ins-range="90d">90D</button>
+                  <button type="button" class="ins-range-pill" data-ins-range="all">All</button>
+                </div>
+
+                <!-- Insights Sub-Tab 1: Summary -->
+                <div class="ins-pane is-active" data-ins-pane="summary">
+                  <!-- OverallConsistencyHeroCard -->
+                  <div class="ins-hero-card">
+                    <div class="ins-hero-top">
+                      <div>
+                        <div class="ins-hero-kicker">Overall Consistency</div>
+                        <div class="ins-hero-val-row tnum">
+                          <span class="ins-hero-pct" id="ins-pct">86%</span>
+                          <span class="ins-delta-pill" id="ins-delta">+6%</span>
+                        </div>
+                      </div>
+                      <div class="ins-hero-right tnum">
+                        <div class="ins-hero-kicker">Perfect Days</div>
+                        <div class="ins-perfect-val" id="ins-perfect">18</div>
+                      </div>
+                    </div>
+
+                    <!-- Stacked 4-outcome bar -->
+                    <div class="ins-stacked-bar" aria-label="Full, Partial, Skipped, and Missed breakdown">
+                      <span class="ins-seg ins-seg--full" style="flex:74"></span>
+                      <span class="ins-seg ins-seg--part" style="flex:9"></span>
+                      <span class="ins-seg ins-seg--skip" style="flex:4"></span>
+                      <span class="ins-seg ins-seg--miss" style="flex:5"></span>
+                    </div>
+
+                    <div class="ins-outcome-legend tnum">
+                      <span><i class="ins-dot ins-dot--full"></i>Full 74</span>
+                      <span><i class="ins-dot ins-dot--part"></i>Part 9</span>
+                      <span><i class="ins-dot ins-dot--skip"></i>Skip 4</span>
+                      <span><i class="ins-dot ins-dot--miss"></i>Miss 5</span>
+                    </div>
+
+                    <div class="ins-hero-divider"></div>
+                    <div class="ins-hero-foot tnum">
+                      <span>Full target: 81%</span>
+                      <span>83 check-ins</span>
+                      <span class="ins-focus-accent">6h 40m focused</span>
+                    </div>
                   </div>
-                  <div class="mock-rhythm-grid" aria-hidden="true">
-                    <span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--1"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--p"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span>
-                    <span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--p"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--p"></span><span class="r-dot r-dot--3"></span>
-                    <span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--p"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--1"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span>
-                    <span class="r-dot r-dot--1"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--p"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span>
+
+                  <!-- CombinedHeatmapCard -->
+                  <div class="ins-surface-card">
+                    <div class="ins-card-head">
+                      <span>12-Week Rhythm Map</span>
+                      <span class="ins-card-hint">Tap any square</span>
+                    </div>
+                    <div class="mock-rhythm-grid" aria-hidden="true">
+                      <span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--1"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span>
+                      <span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--1"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span>
+                      <span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--1"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span>
+                      <span class="r-dot r-dot--1"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--3"></span><span class="r-dot r-dot--2"></span><span class="r-dot r-dot--3 r-dot--selected"></span>
+                    </div>
+                  </div>
+
+                  <!-- Smart Insight Row -->
+                  <div class="ins-smart-row">
+                    <span class="ins-smart-icon" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8Z"/></svg>
+                    </span>
+                    <span class="ins-smart-text">Morning Sunlight + Read 15 Minutes succeed together 91% of days.</span>
                   </div>
                 </div>
 
-                <div class="mock-card">
-                  <div>
-                    <div class="mock-habit-name">Best Habit Pair</div>
-                    <div class="mock-habit-meta">Morning Sunlight + Read 15 Minutes · 91% together</div>
+                <!-- Insights Sub-Tab 2: Habits -->
+                <div class="ins-pane" data-ins-pane="habits">
+                  <div class="ins-surface-card">
+                    <div class="ins-section-cap">TOP PERFORMERS</div>
+                    <div class="ins-habit-row tnum">
+                      <div class="ins-habit-row-head"><span>Morning Sunlight</span><strong style="color:var(--primary)">93%</strong></div>
+                      <div class="sol-footer-track"><div class="sol-footer-fill" style="width:93%;background:var(--primary)"></div></div>
+                    </div>
+                    <div class="ins-habit-row tnum">
+                      <div class="ins-habit-row-head"><span>Read 15 Minutes</span><strong style="color:var(--primary)">86%</strong></div>
+                      <div class="sol-footer-track"><div class="sol-footer-fill" style="width:86%;background:var(--primary)"></div></div>
+                    </div>
+                    <div class="ins-habit-row tnum">
+                      <div class="ins-habit-row-head"><span>Limit Coffee</span><strong style="color:var(--info)">83%</strong></div>
+                      <div class="sol-footer-track"><div class="sol-footer-fill sol-footer-fill--info" style="width:83%"></div></div>
+                    </div>
+                    <div class="ins-section-cap" style="margin-top:8px;">ROOM TO GROW</div>
+                    <div class="ins-habit-row tnum">
+                      <div class="ins-habit-row-head"><span>Evening Walk</span><strong style="color:var(--secondary)">72%</strong></div>
+                      <div class="sol-footer-track"><div class="sol-footer-fill sol-footer-fill--iris" style="width:72%"></div></div>
+                    </div>
                   </div>
                 </div>
 
-                <div class="mock-nudge">
-                  <strong>100% real data, zero fabricated metrics</strong>
-                  Every chart computes directly from your local HabitDay journal.
+                <!-- Insights Sub-Tab 3: Patterns -->
+                <div class="ins-pane" data-ins-pane="patterns">
+                  <div class="ins-surface-card">
+                    <div class="ins-card-head">
+                      <span>Weekday Rhythm</span>
+                      <span class="ins-card-hint" style="color:var(--primary)">Best: Tue · Hardest: Sun</span>
+                    </div>
+                    <div class="ins-bars tnum">
+                      <div class="ins-bar-col"><div class="ins-bar-wrap"><span class="ins-bar-fill" style="height:82%"></span></div><span>M</span></div>
+                      <div class="ins-bar-col"><div class="ins-bar-wrap"><span class="ins-bar-fill is-best" style="height:95%"></span></div><span>T</span></div>
+                      <div class="ins-bar-col"><div class="ins-bar-wrap"><span class="ins-bar-fill" style="height:88%"></span></div><span>W</span></div>
+                      <div class="ins-bar-col"><div class="ins-bar-wrap"><span class="ins-bar-fill" style="height:84%"></span></div><span>T</span></div>
+                      <div class="ins-bar-col"><div class="ins-bar-wrap"><span class="ins-bar-fill" style="height:78%"></span></div><span>F</span></div>
+                      <div class="ins-bar-col"><div class="ins-bar-wrap"><span class="ins-bar-fill" style="height:74%"></span></div><span>S</span></div>
+                      <div class="ins-bar-col"><div class="ins-bar-wrap"><span class="ins-bar-fill is-low" style="height:61%"></span></div><span>S</span></div>
+                    </div>
+                  </div>
+                  <div class="ins-surface-card">
+                    <div class="ins-card-head">
+                      <span>Best Habit Pair</span>
+                      <span class="ins-delta-pill tnum">91% together</span>
+                    </div>
+                    <div class="ins-smart-text">When you finish <strong>Morning Sunlight</strong>, you complete <strong>Read 15 Minutes</strong> 91% of the time.</div>
+                  </div>
                 </div>
               </div>
 
@@ -429,45 +525,122 @@
                 </div>
               </div>
 
-              <!-- Screen 4: Profile & Growth -->
+              <!-- Screen 4: Real Consilya Profile & Settings (SettingsScreen.kt) -->
               <div class="phone-screen" data-phone-screen="growth">
-                <div class="mock-header">
-                  <div>
-                    <div class="mock-greeting">Profile · Optional Growth</div>
-                    <div class="mock-title">Identity Growth</div>
-                  </div>
-                  <span class="mock-pill">Zero Decay</span>
+                <div class="app-topbar app-topbar--compact">
+                  <div class="app-greeting">Profile</div>
                 </div>
 
-                <div class="mock-level-hero">
-                  <div class="orbital-ring" aria-hidden="true">
-                    <div class="orbital-ring-inner tnum">L4</div>
+                <!-- Real ProfileHeroCard (Orbital Level Ring + Identity + 4-Column Lifetime Stats) -->
+                <div class="prof-hero-card">
+                  <div class="prof-hero-top">
+                    <div class="prof-level-ring" aria-hidden="true">
+                      <div class="prof-avatar-core">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="prof-identity">
+                      <div class="prof-name-row">
+                        <span class="prof-name">Your Profile</span>
+                        <span class="prof-edit-pill" aria-hidden="true">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                          Edit
+                        </span>
+                      </div>
+                      <div class="prof-meta-row">
+                        <span class="prof-lvl-pill">Lvl 4 · Rhythm</span>
+                        <span class="prof-since">Since Oct 2026</span>
+                      </div>
+                      <div class="prof-bio">Calm discipline, one honest day at a time.</div>
+                    </div>
                   </div>
-                  <div>
-                    <div class="mock-habit-name">Level 4 · Rhythm</div>
-                    <div class="mock-habit-meta tnum">420 lifetime XP · +10 Full · +4 Partial · +5 Comeback</div>
+
+                  <div class="ins-hero-divider"></div>
+
+                  <div class="prof-stats-row tnum">
+                    <div class="prof-stat"><strong>12d</strong><span>Streak</span></div>
+                    <div class="prof-vdiv"></div>
+                    <div class="prof-stat"><strong>21d</strong><span>Best</span></div>
+                    <div class="prof-vdiv"></div>
+                    <div class="prof-stat"><strong>148</strong><span>Done</span></div>
+                    <div class="prof-vdiv"></div>
+                    <div class="prof-stat"><strong>86%</strong><span>30d</span></div>
                   </div>
                 </div>
 
-                <div class="mock-rhythm-card">
-                  <div class="mock-rhythm-title">
-                    <span>7-Day Calm Sprint</span>
-                    <span class="tnum" style="color:var(--primary);">5 / 7 days</span>
+                <!-- Real AchievementsSummaryCard -->
+                <div class="prof-ach-card">
+                  <div class="prof-ach-head">
+                    <span class="prof-ach-title tnum">Milestones · 5/9</span>
+                    <button type="button" class="prof-link-btn" data-phone-tab-trigger="insights">My Stats ›</button>
                   </div>
-                  <div class="sprint-nodes tnum">
-                    <span class="sprint-node sprint-node--done">1</span>
-                    <span class="sprint-node sprint-node--done">2</span>
-                    <span class="sprint-node sprint-node--done">3</span>
-                    <span class="sprint-node sprint-node--done">4</span>
-                    <span class="sprint-node sprint-node--done">5</span>
-                    <span class="sprint-node">6</span>
-                    <span class="sprint-node">7</span>
+                  <div class="prof-milestone-row">
+                    <span class="prof-ms-chip"><i aria-hidden="true">★</i>First Step</span>
+                    <span class="prof-ms-chip"><i aria-hidden="true">★</i>Comeback</span>
+                    <span class="prof-ms-chip"><i aria-hidden="true">★</i>7d Rhythm</span>
                   </div>
                 </div>
 
-                <div class="mock-nudge">
-                  <strong>Prefer pure minimalism?</strong>
-                  Hide Growth &amp; Challenges completely with a single switch in Settings.
+                <!-- Real 2x2 Quick-Control Bento (Manage, Take a Break, Growth, Device Health) -->
+                <div class="prof-bento-grid">
+                  <div class="prof-bento-tile">
+                    <div class="prof-bento-top">
+                      <span class="prof-bento-icon prof-bento-icon--primary" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 6h9M11 12h9M11 18h9M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
+                      </span>
+                    </div>
+                    <div class="prof-bento-title">Manage Habits</div>
+                    <div class="prof-bento-sub tnum">4 active · 1 archived</div>
+                  </div>
+
+                  <div class="prof-bento-tile">
+                    <div class="prof-bento-top">
+                      <span class="prof-bento-icon prof-bento-icon--primary" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><line x1="10" y1="15" x2="10" y2="9"/><line x1="14" y1="15" x2="14" y2="9"/></svg>
+                      </span>
+                    </div>
+                    <div class="prof-bento-title">Take a Break</div>
+                    <div class="prof-bento-sub">Freeze up to 14d</div>
+                  </div>
+
+                  <div class="prof-bento-tile">
+                    <div class="prof-bento-top">
+                      <span class="prof-bento-icon prof-bento-icon--amber" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                      </span>
+                    </div>
+                    <div class="prof-bento-title">Growth &amp; Sprints</div>
+                    <div class="prof-bento-sub tnum">420 XP · 1 sprint</div>
+                  </div>
+
+                  <div class="prof-bento-tile">
+                    <div class="prof-bento-top">
+                      <span class="prof-bento-icon prof-bento-icon--primary" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                      </span>
+                      <span class="prof-ready-badge">Ready</span>
+                    </div>
+                    <div class="prof-bento-title">Device Health</div>
+                    <div class="prof-bento-sub">All systems ready</div>
+                  </div>
+                </div>
+
+                <!-- Appearance & Accent Preview Card -->
+                <div class="prof-theme-card">
+                  <div class="prof-theme-seg" role="group" aria-label="Solstice theme preview">
+                    <button type="button" class="prof-seg-btn" data-prof-theme="dark">Dark</button>
+                    <button type="button" class="prof-seg-btn" data-prof-theme="light">Light</button>
+                    <span class="prof-seg-btn prof-seg-btn--static">System</span>
+                  </div>
+                  <div class="prof-accent-dots" aria-label="Solstice app accents">
+                    <span class="prof-swatch is-selected" style="background:#34d399" title="Emerald"></span>
+                    <span class="prof-swatch" style="background:#38bdf8" title="Sky"></span>
+                    <span class="prof-swatch" style="background:#a78bfa" title="Iris"></span>
+                    <span class="prof-swatch" style="background:#f59e0b" title="Amber"></span>
+                    <span class="prof-swatch" style="background:#fb7185" title="Rose"></span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -501,7 +674,7 @@
             <button type="button" class="switcher-pill" data-phone-tab="history">Habit History</button>
             <button type="button" class="switcher-pill" data-phone-tab="growth">Profile</button>
           </div>
-          <p class="phone-caption">Interactive Solstice v2.4 Home preview · Check off habits, step Limit Coffee, or toggle Dark / Light</p>
+          <p class="phone-caption">Interactive Solstice v2.4 app preview · Try switching tabs, checking off habits, or toggling Dark / Light</p>
         </div>
       </div>
     </section>

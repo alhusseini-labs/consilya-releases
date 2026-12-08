@@ -32,6 +32,9 @@
         moon.style.display = theme === "light" ? "block" : "none";
       }
     }
+    document.querySelectorAll("[data-prof-theme]").forEach((btn) => {
+      btn.classList.toggle("is-selected", btn.getAttribute("data-prof-theme") === theme);
+    });
   }
 
   applyTheme(resolveInitialTheme());
@@ -335,5 +338,58 @@
     });
 
     syncHomePreview();
+  }
+
+  /* 6. Interactive Insights Sub-Tabs (Summary / Habits / Patterns) & Timeframe Strip */
+  const insTabs = document.querySelectorAll("[data-ins-tab]");
+  const insPanes = document.querySelectorAll("[data-ins-pane]");
+  insTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-ins-tab");
+      insTabs.forEach((t) => t.classList.toggle("is-selected", t === tab));
+      insPanes.forEach((p) => p.classList.toggle("is-active", p.getAttribute("data-ins-pane") === target));
+    });
+  });
+
+  const insRangeStats = {
+    "7d": { pct: "91%", delta: "+4%", perfect: "5" },
+    "30d": { pct: "86%", delta: "+6%", perfect: "18" },
+    "90d": { pct: "82%", delta: "+9%", perfect: "51" },
+    all: { pct: "84%", delta: "+11%", perfect: "64" },
+  };
+  const insRangeBtns = document.querySelectorAll("[data-ins-range]");
+  const insPct = document.getElementById("ins-pct");
+  const insDelta = document.getElementById("ins-delta");
+  const insPerfect = document.getElementById("ins-perfect");
+  insRangeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-ins-range");
+      insRangeBtns.forEach((b) => b.classList.toggle("is-selected", b === btn));
+      const data = insRangeStats[key];
+      if (data && insPct && insDelta && insPerfect) {
+        insPct.textContent = data.pct;
+        insDelta.textContent = data.delta;
+        insPerfect.textContent = data.perfect;
+      }
+    });
+  });
+
+  /* 7. Interactive Profile Appearance Toggle synced with live site theme */
+  document.querySelectorAll("[data-prof-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.getAttribute("data-prof-theme");
+      if (next === "dark" || next === "light") {
+        try {
+          localStorage.setItem(STORAGE_KEY, next);
+        } catch (_) {}
+        applyTheme(next);
+      }
+    });
+  });
+
+  // Also support ?tab=<today|insights|history|growth> for visual inspection
+  const urlTab = new URLSearchParams(window.location.search).get("tab");
+  if (urlTab) {
+    activatePhoneScreen(urlTab);
   }
 })();
