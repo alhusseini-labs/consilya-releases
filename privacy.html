@@ -35,6 +35,18 @@
   <meta name="twitter:image" content="https://alhusseini-labs.github.io/consilya-releases/assets/og-preview.jpg?v=1.15.0" />
   <meta name="theme-color" content="#0b0e11" />
   <link rel="icon" type="image/svg+xml" href="assets/logo-dark.svg?v=1.15.0" />
+  <script>
+    (function () {
+      try {
+        var p = new URLSearchParams(location.search);
+        var t = p.get("theme") || localStorage.getItem("consilya-site-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="assets/styles.css?v=1.15.0" />
 </head>
 <body>
@@ -219,13 +231,18 @@
             <code>CSLY-...</code> key requires zero network access, adds zero Android permissions, and never
             transmits personal habit data, names, or notes. If you purchase a license key through our website,
             payment processing is handled externally by our web Merchant of Record under their privacy policy;
-            Consilya itself never receives your payment details.
+            Consilya itself never receives your payment details. When you use our optional web activation portal
+            (<code>activate.html</code>) to convert a receipt Purchase Key into a device-bound offline key, only your
+            Purchase Key and anonymous 8-character hashed Device Code are validated transiently to sign your offline
+            key — no personal data or database records are stored by our activation worker.
           </p>
 
           <h2>8. Contact &amp; Feedback</h2>
           <p>
-            For privacy questions, bug reports, or product feedback, please open an issue on
-            <a id="contact-email-link" href="https://github.com/alhusseini-labs/consilya-releases/issues/new" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline;">the Consilya GitHub Issues page</a>.
+            For privacy questions, refunds, bug reports, or product feedback, email us at
+            <a id="contact-email-link" href="mailto:consilyaapp@gmail.com" style="color:var(--primary);text-decoration:underline;">consilyaapp@gmail.com</a>
+            or open an issue on
+            <a href="https://github.com/alhusseini-labs/consilya-releases/issues/new" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline;">GitHub Issues</a>.
           </p>
         </article>
       </div>
@@ -240,7 +257,9 @@
       </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
-        <a href="index.html#download">Download APK</a>
+        <a href="terms.html">Terms &amp; Refunds</a>
+        <a href="activate.html">Activate Key</a>
+        <a data-contact-email-href href="mailto:consilyaapp@gmail.com">Support</a>
       </div>
     </div>
   </footer>

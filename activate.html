@@ -11,6 +11,18 @@
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#0b0e11" />
   <link rel="icon" type="image/svg+xml" href="assets/logo-dark.svg?v=1.15.0" />
+  <script>
+    (function () {
+      try {
+        var p = new URLSearchParams(location.search);
+        var t = p.get("theme") || localStorage.getItem("consilya-site-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="assets/styles.css?v=1.15.0" />
   <style>
     .act-wrap { padding: 48px 0 88px; }
@@ -216,6 +228,21 @@
       </div>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="brand" style="font-size:0.98rem;">
+        <img src="assets/logo-dark.svg?v=1.15.0" alt="" class="brand-logo" style="width:26px;height:26px;border-radius:7px;" data-brand-logo />
+        <span>Consilya</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Refunds</a>
+        <a data-contact-email-href href="mailto:consilyaapp@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
 
   <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
   <script src="config.js?v=1.15.0"></script>

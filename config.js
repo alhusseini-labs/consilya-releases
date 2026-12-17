@@ -31,5 +31,5 @@ window.CONSILY_CONFIG = {
   // Optional external links (leave empty string "" to hide a secondary button cleanly)
   feedbackFormUrl: "https://github.com/alhusseini-labs/consilya-releases/issues/new",
   supportUrl: "",      // e.g. "https://ko-fi.com/yourhandle"
-  contactEmail: "",    // Optional email; when empty, Privacy Policy links directly to GitHub Issues
+  contactEmail: "consilyaapp@gmail.com",    // Global support & refund email (used across Privacy, Terms, and Footer)
 };

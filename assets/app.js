@@ -171,6 +171,15 @@
     contactLink.setAttribute("href", `mailto:${cfg.contactEmail}`);
     contactLink.textContent = cfg.contactEmail;
   }
+  if (cfg.contactEmail) {
+    document.querySelectorAll("[data-contact-email]").forEach((el) => {
+      el.setAttribute("href", `mailto:${cfg.contactEmail}`);
+      el.textContent = cfg.contactEmail;
+    });
+    document.querySelectorAll("[data-contact-email-href]").forEach((el) => {
+      el.setAttribute("href", `mailto:${cfg.contactEmail}`);
+    });
+  }
 
   const copyShaBtn = document.getElementById("copy-sha-btn");
   if (copyShaBtn && cfg.sha256) {
@@ -211,6 +220,8 @@
     navActivate: "تفعيل مفتاح",
     navDownloadBtn: "حمّل التطبيق",
     navPrivacyPolicy: "سياسة الخصوصية",
+    navTerms: "الشروط والاسترداد",
+    navSupport: "الدعم",
     eyebrowOffline: "بدون صلاحية إنترنت نهائياً",
     heroSubtitle: "كونسيليا تطبيق عادات هادئ يعمل 100% دون إنترنت، مبني على فلسفة التعافي أهم من الكمال — بأربعة أنماط تتبع، وروتين يومي، وتحليلات صادقة، ودعم عربي كامل RTL.",
     heroDownloadCta: "حمّل التطبيق مجاناً",
