@@ -8,23 +8,42 @@
     name="description"
     content="Consilya Privacy Policy: 100% local-first Android habit tracker with zero INTERNET permission, no accounts, no ads, and no analytics trackers."
   />
-  <meta name="theme-color" content="#0b0e11" />
-  <link rel="icon" type="image/svg+xml" href="assets/logo-dark.svg?v=1.8.0-r2" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
+  <link rel="canonical" href="https://alhusseini-labs.github.io/consilya-releases/privacy.html" />
+  <meta property="og:site_name" content="Consilya" />
+  <meta property="og:url" content="https://alhusseini-labs.github.io/consilya-releases/privacy.html" />
+  <meta property="og:title" content="Privacy Policy — Consilya" />
+  <meta
+    property="og:description"
+    content="100% local-first Android habit tracker with zero INTERNET permission, AES-256 encrypted vaults, no accounts, no ads, and no trackers."
   />
-  <link rel="stylesheet" href="assets/styles.css?v=1.8.0-r2" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://alhusseini-labs.github.io/consilya-releases/assets/og-preview.jpg?v=1.15.0" />
+  <meta property="og:image:secure_url" content="https://alhusseini-labs.github.io/consilya-releases/assets/og-preview.jpg?v=1.15.0" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta
+    property="og:image:alt"
+    content="Consilya v1.15.0 for Android — Zero INTERNET permission and AES-256 encrypted local vaults."
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Policy — Consilya" />
+  <meta
+    name="twitter:description"
+    content="100% local-first Android habit tracker with zero INTERNET permission, no accounts, and no trackers."
+  />
+  <meta name="twitter:image" content="https://alhusseini-labs.github.io/consilya-releases/assets/og-preview.jpg?v=1.15.0" />
+  <meta name="theme-color" content="#0b0e11" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-dark.svg?v=1.15.0" />
+  <link rel="stylesheet" href="assets/styles.css?v=1.15.0" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-bar">
       <a href="index.html" class="brand" aria-label="Back to Consilya Home">
-        <img src="assets/logo-dark.svg?v=1.8.0-r2" alt="Consilya logo" class="brand-logo" data-brand-logo />
+        <img src="assets/logo-dark.svg?v=1.15.0" alt="Consilya logo" class="brand-logo" data-brand-logo />
         <span>Consilya</span>
-        <span class="brand-tag tnum" data-cfg-version>v1.8.0</span>
+        <span class="brand-tag tnum" data-cfg-version>v1.15.0</span>
       </a>
 
       <div class="nav-actions">
@@ -54,9 +73,9 @@
         <div class="section-kicker">Privacy Policy</div>
         <h1 class="section-title" style="margin-bottom:8px;">Privacy Policy — Consilya</h1>
         <p class="section-lead">
-          <strong>Effective Date:</strong> <span data-cfg-date>December 8, 2026</span> ·
+          <strong>Effective Date:</strong> <span data-cfg-date>December 17, 2026</span> ·
           <strong>Applies to:</strong> Consilya for Android (<code>com.consilya.consilya</code>),
-          Version <span class="tnum" data-cfg-version>v1.8.0</span> (Offline-First Local Release)
+          Version <span class="tnum" data-cfg-version>v1.15.0</span> (Offline-First Local Release)
         </p>
       </div>
     </section>
@@ -70,10 +89,10 @@
             <li><strong>We do not collect, transmit, sell, or share any of your personal data.</strong></li>
             <li>
               <strong>Consilya does not request the <code>INTERNET</code> permission</strong> in version
-              <span class="tnum" data-cfg-version>v1.8.0</span>. Your habits, check-in history, reflection
-              notes, reminders, growth progress, display name, and preferences never leave your device
-              unless <strong>you</strong> explicitly export a backup/CSV file or use Android's encrypted
-              device-to-device transfer.
+              <span class="tnum" data-cfg-version>v1.15.0</span>. Your habits, check-in history, routines,
+              weekly reviews, reflection notes, reminders, growth progress, display name, and preferences
+              never leave your device unless <strong>you</strong> explicitly export a backup/CSV file, copy
+              an anonymized prompt to your clipboard, or use Android's encrypted device-to-device transfer.
             </li>
             <li><strong>No accounts, no ads, no third-party analytics SDKs, and no tracking.</strong></li>
           </ul>
@@ -81,19 +100,21 @@
           <h2>2. Data Stored Locally on Your Device</h2>
           <p>
             To provide the app's functionality, Consilya stores the following information strictly in
-            private app storage on your Android device (Room SQLite database and Jetpack DataStore preferences):
+            private app storage on your Android device (Room SQLite database and Android
+            <code>SharedPreferences</code>):
           </p>
           <ul>
             <li>
-              <strong>Habit Plans:</strong> Habit names, icons, colors, categories, tracking mode
+              <strong>Habit Plans &amp; Routines:</strong> Habit names, icons, colors, categories, tracking mode
               (Check-off, Count, Duration, or Avoid/Limit), targets, schedules, optional end dates,
               routine time-of-day, intention cues, backup goals, widget privacy flags, custom display
-              order, and reminder times.
+              order, reminder times, and ordered Routine anchor stacks.
             </li>
             <li>
-              <strong>Habit Activity &amp; Journal:</strong> Check-in logs, timestamps, daily progress
+              <strong>Habit Activity, Journal &amp; On-Device Review:</strong> Check-in logs, timestamps, daily progress
               totals, 4-outcome daily status (Completed, Partial, Skipped, Missed), optional reflection
-              notes, skip reasons, and active focus timer sessions.
+              notes, skip reasons, active focus timer sessions, and 100% locally computed Weekly Review
+              suggestions.
             </li>
             <li>
               <strong>Optional Growth Data (Local Only):</strong> Zero-decay XP ledger entries, unlocked
@@ -136,13 +157,19 @@
               <code>BiometricPrompt</code> API (fingerprint, face, or device PIN/pattern). Consilya never
               accesses, reads, or stores raw biometric data.
             </li>
+            <li>
+              <strong>100% Bundled Offline Typography:</strong> Consilya bundles static <em>Plus Jakarta Sans</em>
+              and <em>IBM Plex Sans Arabic</em> font files directly inside the application package — with zero
+              network font requests and zero dependency on Google Play Services Downloadable Fonts.
+            </li>
           </ul>
 
           <h2>4. On-Device Privacy &amp; Backup Controls</h2>
           <ul>
             <li>
               <strong>App Lock &amp; Secure Screen:</strong> Optional <code>BiometricPrompt</code> App Lock
-              gates access when opening Consilya, and optional <strong>Secure Screen</strong>
+              with a configurable monotonic auto-lock delay (<em>Immediate</em>, <em>1 min</em>, or <em>5 min</em>)
+              gates access when opening or returning to Consilya, and optional <strong>Secure Screen</strong>
               (<code>FLAG_SECURE</code>) obscures Consilya in Android's recent apps switcher and blocks screenshots.
             </li>
             <li>
@@ -157,18 +184,26 @@
               (<code>data_extraction_rules.xml</code>).
             </li>
             <li>
-              <strong>User-Controlled Export &amp; Restore:</strong> You can export your data anytime via
-              Android's Storage Access Framework as a modular v3 <strong>JSON</strong> backup (restorable via
-              Safe Merge or Replace All) or an <strong>RFC-4180 CSV</strong> file, and share a text-only
-              Insights Recap only when you explicitly invoke Android's share sheet.
+              <strong>User-Controlled Export &amp; Encrypted Vault Restore:</strong> You can export your data anytime via
+              Android's Storage Access Framework as a portable <strong>AES-256-GCM Encrypted Vault</strong>
+              (<code>.consilya.enc</code>, PBKDF2-HMAC-SHA256 310,000 iterations, 100% on-device with zero backdoors),
+              a modular v3 <strong>JSON</strong> backup (restorable via Safe Merge or Replace All), or an
+              <strong>RFC-4180 CSV</strong> file, and share a text-only Insights Recap only when you explicitly invoke
+              Android's share sheet.
             </li>
           </ul>
 
           <h2>5. Deleting Your Data</h2>
           <ul>
             <li>Delete individual habits permanently from <strong>Habit Detail → Plan → Delete Habit</strong> or <strong>Manage Habits → ⋯ → Delete</strong>.</li>
-            <li>Erase all local habit, growth, and preference data immediately from <strong>Profile → Clear All Data</strong>.</li>
-            <li>Uninstalling Consilya removes all local app data from your device.</li>
+            <li>
+              Erase all local habits, check-in history, routines, growth progress, personal profile details
+              (display name, motto, avatar), and behavioral/reminder/privacy preferences immediately from
+              <strong>Profile → Privacy &amp; Data → Clear All Data</strong>. Non-personal display and accessibility
+              ergonomics (selected language, dark/light theme, Reduce Motion, and onboarding state) are
+              preserved so your interface remains comfortable after a reset.
+            </li>
+            <li>Uninstalling Consilya removes all local app data and preferences from your device.</li>
           </ul>
 
           <h2>6. Children's Privacy</h2>
@@ -177,17 +212,20 @@
             (or the applicable age of digital consent in your region).
           </p>
 
-          <h2>7. Future Changes</h2>
+          <h2>7. Optional Offline Consilya Pro License Keys</h2>
           <p>
-            If a future version introduces optional network features (such as Google Play Billing for
-            Consilya Pro or strictly opt-in encrypted cloud sync), this Privacy Policy will be updated
-            beforehand and core offline usage will remain private.
+            Consilya offers an optional one-time <strong>Consilya Pro</strong> lifetime license verified
+            100% offline on your device using an embedded ECDSA P-256 public key. Activating a
+            <code>CSLY-...</code> key requires zero network access, adds zero Android permissions, and never
+            transmits personal habit data, names, or notes. If you purchase a license key through our website,
+            payment processing is handled externally by our web Merchant of Record under their privacy policy;
+            Consilya itself never receives your payment details.
           </p>
 
-          <h2>8. Contact</h2>
+          <h2>8. Contact &amp; Feedback</h2>
           <p>
-            For privacy questions or support, please reach out via
-            <a id="contact-email-link" href="index.html#download" style="color:var(--primary);text-decoration:underline;">the Consilya GitHub Releases page</a>.
+            For privacy questions, bug reports, or product feedback, please open an issue on
+            <a id="contact-email-link" href="https://github.com/alhusseini-labs/consilya-releases/issues/new" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline;">the Consilya GitHub Issues page</a>.
           </p>
         </article>
       </div>
@@ -197,7 +235,7 @@
   <footer class="site-footer">
     <div class="container footer-row">
       <div class="brand" style="font-size:0.98rem;">
-        <img src="assets/logo-dark.svg?v=1.8.0-r2" alt="" class="brand-logo" style="width:26px;height:26px;border-radius:7px;" data-brand-logo />
+        <img src="assets/logo-dark.svg?v=1.15.0" alt="" class="brand-logo" style="width:26px;height:26px;border-radius:7px;" data-brand-logo />
         <span>Consilya</span>
       </div>
       <div class="footer-links">
@@ -207,7 +245,7 @@
     </div>
   </footer>
 
-  <script src="config.js?v=1.8.0-r2"></script>
-  <script src="assets/app.js?v=1.8.0-r2"></script>
+  <script src="config.js?v=1.15.0"></script>
+  <script src="assets/app.js?v=1.15.0"></script>
 </body>
 </html>

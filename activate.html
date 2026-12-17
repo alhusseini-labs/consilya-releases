@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activate Consilya Pro Offline — Consilya</title>
+  <meta
+    name="description"
+    content="Convert your Consilya Pro Purchase Key into a 100% offline, device-bound CSLY license key. Zero INTERNET permission required in the Android app."
+  />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0b0e11" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-dark.svg?v=1.15.0" />
+  <link rel="stylesheet" href="assets/styles.css?v=1.15.0" />
+  <style>
+    .act-wrap { padding: 48px 0 88px; }
+    .act-card {
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .act-privacy-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      color: var(--on-primary-container);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .act-privacy-callout svg { flex-shrink: 0; color: var(--primary); margin-top: 2px; }
+    .act-field { display: flex; flex-direction: column; gap: 7px; }
+    .act-label { font-size: 0.9rem; font-weight: 600; color: var(--text); display: flex; justify-content: space-between; align-items: center; }
+    .act-hint { font-size: 0.82rem; color: var(--text-muted); }
+    .act-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--outline);
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.98rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .act-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .act-error {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fda4af;
+      font-size: 0.9rem;
+    }
+    [data-theme="light"] .act-error { color: #be123c; }
+    .act-error.is-visible { display: block; }
+    .act-result {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+    }
+    .act-result.is-visible { display: flex; }
+    .act-key-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--outline);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      word-break: break-all;
+      color: var(--text);
+      user-select: all;
+    }
+    .act-notes {
+      display: grid;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .act-prefill-badge {
+      display: none;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-container);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .act-prefill-badge.is-visible { display: inline-flex; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="Back to Consilya Home">
+        <img src="assets/logo-dark.svg?v=1.15.0" alt="Consilya logo" class="brand-logo" data-brand-logo />
+        <span data-act-i18n="brand">Consilya</span>
+        <span class="brand-tag">Pro</span>
+      </a>
+      <div class="nav-actions">
+        <button type="button" id="act-lang-toggle" class="lang-btn">العربية</button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Switch theme">
+          <svg data-icon-sun width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg data-icon-moon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="act-wrap">
+    <div class="container container--narrow">
+      <div class="section-kicker" data-act-i18n="kicker">Offline License Converter</div>
+      <h1 class="section-title" style="margin-bottom:10px;" data-act-i18n="title">Activate Consilya Pro on your device.</h1>
+      <p class="section-lead" style="margin-bottom:26px;" data-act-i18n="lead">
+        Convert your receipt Purchase Key into a signed, device-bound offline key — verified 100% locally inside Consilya.
+      </p>
+
+      <div class="act-card">
+        <div class="act-privacy-callout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2 4 5.5v6.2c0 5 3.4 9.6 8 10.8 4.6-1.2 8-5.8 8-10.8V5.5L12 2Z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span data-act-i18n="privacyWhy">
+            <strong>Why this step?</strong> Consilya has zero <code>INTERNET</code> permission, so the app cannot phone home to check your receipt. Converting once here keeps your phone completely offline forever.
+          </span>
+        </div>
+
+        <form id="activate-form" style="display:flex;flex-direction:column;gap:18px;">
+          <div class="act-field">
+            <label class="act-label" for="device-code-input">
+              <span data-act-i18n="deviceLabel">Your Phone's Device Code</span>
+              <span class="act-prefill-badge" id="prefill-badge" data-act-i18n="prefilled">Auto-filled from app</span>
+            </label>
+            <input
+              id="device-code-input"
+              class="act-input"
+              type="text"
+              placeholder="7A9F-3C2B"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="16"
+              required
+            />
+            <span class="act-hint" data-act-i18n="deviceHint">Find this in Consilya → Profile → Consilya Pro → Your Device Code.</span>
+          </div>
+
+          <div class="act-field">
+            <label class="act-label" for="purchase-key-input" data-act-i18n="purchaseLabel">Purchase Key (from your receipt email)</label>
+            <input
+              id="purchase-key-input"
+              class="act-input"
+              type="text"
+              placeholder="38B1460A-5104-4067-A91D-77B872934D51"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+          </div>
+
+          <div class="act-error" id="act-error" role="alert"></div>
+
+          <button type="submit" class="btn btn--primary" id="act-submit-btn" style="width:100%;" data-act-i18n="submitBtn">
+            Generate Offline Key
+          </button>
+        </form>
+
+        <div class="act-result" id="act-result" aria-live="polite">
+          <div>
+            <strong style="color:var(--primary);font-size:1.05rem;" data-act-i18n="readyTitle">Your Offline Pro Key is ready!</strong>
+            <div style="font-size:0.86rem;color:var(--text-muted);margin-top:4px;" id="act-slot-meta"></div>
+          </div>
+
+          <a href="#" class="btn btn--primary" id="open-in-app-btn" style="width:100%;" data-act-i18n="openInAppBtn">
+            Open in Consilya (1-Tap Unlock)
+          </a>
+
+          <button type="button" class="btn btn--secondary" id="copy-offline-key-btn" style="width:100%;" data-act-i18n="copyKeyBtn">
+            Copy Offline Key (Fallback / Desktop)
+          </button>
+
+          <div class="act-key-box" id="offline-key-output"></div>
+
+          <div class="act-notes">
+            <div data-act-i18n="desktopNote">
+              <strong>Activating from a laptop?</strong> Tap <em>Copy Offline Key</em> and send it to your phone (e.g., Saved Messages or email), then paste it inside Consilya → Profile → Consilya Pro.
+            </div>
+            <div data-act-i18n="reinstallNote">
+              <strong>Save this key:</strong> Your Device Code stays the same across updates and reinstalls on this phone — pasting this key will unlock Consilya Pro again instantly.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+  <script src="config.js?v=1.15.0"></script>
+  <script src="assets/app.js?v=1.15.0"></script>
+  <script>
+    (() => {
+      const cfg = window.CONSILY_CONFIG || {};
+      const form = document.getElementById("activate-form");
+      const deviceInput = document.getElementById("device-code-input");
+      const purchaseInput = document.getElementById("purchase-key-input");
+      const prefillBadge = document.getElementById("prefill-badge");
+      const errorBox = document.getElementById("act-error");
+      const submitBtn = document.getElementById("act-submit-btn");
+      const resultBox = document.getElementById("act-result");
+      const openBtn = document.getElementById("open-in-app-btn");
+      const copyBtn = document.getElementById("copy-offline-key-btn");
+      const keyOut = document.getElementById("offline-key-output");
+      const slotMeta = document.getElementById("act-slot-meta");
+
+      // 1. Pre-fill Device Code from `?device=7A9F-3C2B`
+      const params = new URLSearchParams(window.location.search);
+      const urlDevice = (params.get("device") || "").trim().toUpperCase().replace(/[^0-9A-F-]/g, "");
+      if (urlDevice.replace(/-/g, "").length === 8) {
+        const clean = urlDevice.replace(/-/g, "");
+        deviceInput.value = `${clean.slice(0, 4)}-${clean.slice(4, 8)}`;
+        prefillBadge.classList.add("is-visible");
+      }
+
+      // 2. Bilingual EN / AR switcher for activation portal
+      const AR = {
+        brand: "كونسيليا",
+        kicker: "محوّل الترخيص المحلي",
+        title: "فعّل كونسيليا برو على هاتفك.",
+        lead: "حوّل مفتاح الشراء من بريدك الإلكتروني إلى مفتاح محلي مرتبط بجهازك — يُتحقّق منه 100% دون إنترنت داخل التطبيق.",
+        privacyWhy: "<strong>لماذا هذه الخطوة؟</strong> كونسيليا لا يملك صلاحية <code>INTERNET</code> أصلاً، لذا لا يمكنه الاتصال بأي خادم للتحقق من إيصالك. تحويل المفتاح هنا لمرة واحدة يُبقي هاتفك أوفلاين للأبد.",
+        deviceLabel: "رمز جهازك (Device Code)",
+        prefilled: "تم التعبئة تلقائياً من التطبيق",
+        deviceHint: "ستجده داخل كونسيليا ← الملف ← كونسيليا برو ← رمز جهازك.",
+        purchaseLabel: "مفتاح الشراء (من رسالة الإيصال)",
+        submitBtn: "إنشاء المفتاح المحلي",
+        readyTitle: "مفتاح كونسيليا برو المحلي جاهز!",
+        openInAppBtn: "فتح في كونسيليا (تفعيل بلمسة واحدة)",
+        copyKeyBtn: "نسخ المفتاح المحلي (يدوي / للكمبيوتر)",
+        desktopNote: "<strong>تُفعّل من الكمبيوتر؟</strong> انسخ المفتاح وأرسله لهاتفك (مثلاً عبر الرسائل المحفوظة أو البريد)، ثم الصقه داخل كونسيليا ← الملف ← كونسيليا برو.",
+        reinstallNote: "<strong>احتفظ بهذا المفتاح:</strong> رمز جهازك لا يتغير عند التحديث أو إعادة التثبيت على نفس الهاتف — لصق هذا المفتاح يفتح برو فوراً من جديد.",
+      };
+      const EN = {};
+      document.querySelectorAll("[data-act-i18n]").forEach((el) => {
+        EN[el.getAttribute("data-act-i18n")] = el.innerHTML;
+      });
+      const langBtn = document.getElementById("act-lang-toggle");
+      function setLang(lang) {
+        const isAr = lang === "ar";
+        document.documentElement.lang = isAr ? "ar" : "en";
+        document.documentElement.dir = isAr ? "rtl" : "ltr";
+        document.querySelectorAll("[data-act-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-act-i18n");
+          el.innerHTML = isAr ? (AR[k] || EN[k]) : EN[k];
+        });
+        langBtn.textContent = isAr ? "EN" : "العربية";
+      }
+      try {
+        if (localStorage.getItem("consilya-site-lang") === "ar") setLang("ar");
+      } catch (_) {}
+      langBtn.addEventListener("click", () => {
+        const next = document.documentElement.lang === "ar" ? "en" : "ar";
+        try { localStorage.setItem("consilya-site-lang", next); } catch (_) {}
+        setLang(next);
+      });
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add("is-visible");
+      }
+      function clearError() {
+        errorBox.textContent = "";
+        errorBox.classList.remove("is-visible");
+      }
+
+      let currentOfflineKey = "";
+
+      form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        clearError();
+        const apiUrl = (cfg.activationApiUrl || "").trim();
+        if (!apiUrl) {
+          showError("Activation server URL is not configured yet (set activationApiUrl in site/config.js after deploying cloudflare-worker/).");
+          return;
+        }
+        const deviceCode = deviceInput.value.trim();
+        const purchaseKey = purchaseInput.value.trim();
+        submitBtn.disabled = true;
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = document.documentElement.lang === "ar" ? "جارٍ التحقق والتوقيع..." : "Verifying & signing...";
+        try {
+          const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ purchaseKey, deviceCode }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok || !data.offlineKey) {
+            showError(data.error || "Could not verify purchase key. Please double-check both fields.");
+            return;
+          }
+          currentOfflineKey = data.offlineKey;
+          keyOut.textContent = data.offlineKey;
+          openBtn.setAttribute("href", data.deepLink || `consilya://activate?key=${encodeURIComponent(data.offlineKey)}`);
+          if (data.activationsUsed && data.activationLimit) {
+            slotMeta.textContent =
+              document.documentElement.lang === "ar"
+                ? `مرتبط بالجهاز ${data.deviceCode} · التفعيلات المستخدمة: ${data.activationsUsed} من ${data.activationLimit}`
+                : `Bound to device ${data.deviceCode} · Device slots used: ${data.activationsUsed} of ${data.activationLimit}`;
+          }
+          resultBox.classList.add("is-visible");
+          resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } catch (err) {
+          showError("Network error while reaching the activation service. Please try again.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        if (!currentOfflineKey) return;
+        try {
+          await navigator.clipboard.writeText(currentOfflineKey);
+        } catch (_) {}
+        const toast = document.getElementById("site-toast");
+        if (toast) {
+          toast.textContent = document.documentElement.lang === "ar" ? "تم نسخ المفتاح المحلي" : "Offline key copied";
+          toast.classList.add("is-visible");
+          setTimeout(() => toast.classList.remove("is-visible"), 2200);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
